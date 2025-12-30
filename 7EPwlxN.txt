@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ChicagoCity WL — FiveM</title>
+  <meta name="description" content="Site officiel ChicagoCity WL : infos, règlement HRP/Illégal, staff, dépôt d’informations."/>
+  <style>
+    :root{
+      --bg:#070A12; --card:#0D1224; --card2:#0B1020;
+      --txt:#EAF0FF; --muted:#9AA7C7;
+      --accent:lch(48.67% 97.68 40); --accent2:#b40101; --danger:#ec0000; --ok:#2EE59D;
+      --border: rgba(255,255,255,.10);
+      --shadow: 0 18px 60px rgba(0,0,0,.55);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(1200px 700px at 10% 10%, rgb(255, 2, 2), transparent 60%),
+        radial-gradient(900px 600px at 90% 0%, rgb(255, 255, 255), transparent 55%),
+        radial-gradient(900px 700px at 70% 90%, rgb(255, 0, 0), transparent 55%),
+        var(--bg);
+      color:var(--txt);
+      line-height:1.45;
+    }
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:1100px; margin:0 auto; padding:22px}
+    .topbar{
+      position:sticky; top:0; z-index:20;
+      backdrop-filter: blur(14px);
+      background: rgba(7,10,18,.55);
+      border-bottom:1px solid var(--border);
+    }
+    .topbar .inner{display:flex; align-items:center; justify-content:space-between; gap:14px}
+    .brand{display:flex; align-items:center; gap:12px; font-weight:800; letter-spacing:.4px}
+    .logo{
+      width:38px; height:38px; border-radius:12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 14px 40px rgba(124,92,255,.25);
+    }
+    .nav{display:flex; flex-wrap:wrap; gap:10px}
+    .pill{
+      padding:9px 12px; border-radius:999px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.04);
+      color: var(--muted);
+      font-weight:600; font-size:13px;
+    }
+    .pill:hover{background: rgba(255,255,255,.06); color:var(--txt)}
+    .hero{
+      padding:40px 0 18px;
+      display:grid; grid-template-columns: 1.35fr .65fr; gap:18px;
+      align-items:stretch;
+    }
+    @media (max-width: 900px){ .hero{grid-template-columns:1fr} }
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .card .pad{padding:18px}
+    .hero h1{margin:0 0 10px; font-size:40px; line-height:1.05}
+    .sub{color:var(--muted); margin:0 0 14px}
+    .badges{display:flex; flex-wrap:wrap; gap:10px; margin-top:10px}
+    .badge{
+      display:inline-flex; gap:8px; align-items:center;
+      padding:8px 10px; border-radius:999px;
+      background: rgba(124,92,255,.12);
+      border:1px solid rgba(124,92,255,.25);
+      color: var(--txt); font-weight:700; font-size:13px;
+    }
+    .badge i{width:8px; height:8px; border-radius:99px; background: var(--ok); display:inline-block}
+    .ctaRow{display:flex; flex-wrap:wrap; gap:10px; margin-top:14px}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:10px; padding:11px 14px; border-radius:14px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.06);
+      font-weight:800;
+      cursor:pointer;
+    }
+    .btn.primary{
+      border-color: rgba(124,92,255,.45);
+      background: linear-gradient(135deg, rgba(124,92,255,.95), rgba(33,212,253,.55));
+      box-shadow: 0 16px 55px rgba(124,92,255,.22);
+    }
+    .btn.danger{
+      border-color: rgba(255,77,109,.40);
+      background: rgba(255,77,109,.12);
+      color: var(--txt);
+    }
+    .grid{
+      display:grid; grid-template-columns: repeat(12, 1fr); gap:14px;
+      margin: 14px 0 26px;
+    }
+    .col-6{grid-column: span 6}
+    .col-4{grid-column: span 4}
+    .col-8{grid-column: span 8}
+    .col-12{grid-column: span 12}
+    @media (max-width: 900px){
+      .col-6,.col-4,.col-8{grid-column: span 12}
+    }
+    h2{margin:0 0 10px; font-size:22px}
+    .muted{color:var(--muted)}
+    .list{margin:0; padding-left:18px; color:var(--muted)}
+    .kv{display:grid; grid-template-columns: 1fr; gap:10px}
+    .k{
+      padding:12px; border-radius:14px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+    }
+    .k b{display:block; margin-bottom:6px}
+    .formRow{display:grid; grid-template-columns: 1fr 1fr; gap:12px}
+    @media (max-width: 700px){ .formRow{grid-template-columns:1fr} }
+    label{font-size:12px; color:var(--muted); font-weight:800}
+    input, textarea, select{
+      width:100%;
+      margin-top:6px;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background: rgba(0,0,0,.18);
+      color: var(--txt);
+      outline:none;
+    }
+    textarea{min-height:110px; resize:vertical}
+    .notice{
+      padding:12px; border-radius:14px;
+      border:1px solid rgba(33,212,253,.25);
+      background: rgba(33,212,253,.10);
+      color: var(--txt);
+      font-weight:700;
+    }
+    .table{
+      width:100%;
+      border-collapse: collapse;
+      overflow:hidden;
+      border-radius:14px;
+      border:1px solid var(--border);
+    }
+    .table th,.table td{
+      padding:12px 10px; border-bottom:1px solid var(--border);
+      text-align:left; font-size:13px;
+    }
+    .table th{color:var(--muted); font-weight:900; background: rgba(255,255,255,.03)}
+    .table tr:last-child td{border-bottom:none}
+    .chip{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:6px 10px; border-radius:999px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      color: var(--muted); font-weight:900; font-size:12px;
+    }
+    .chip .dot{width:8px; height:8px; border-radius:999px; background: var(--accent2)}
+    footer{padding:30px 0 60px; color: var(--muted); text-align:center}
+    .rightCard{display:flex; flex-direction:column; justify-content:space-between; gap:12px; height:100%;}
+    .serverBox{
+      border-radius:16px; border:1px solid var(--border);
+      background: rgba(0,0,0,.22);
+      padding:14px;
+    }
+    .serverLine{display:flex; justify-content:space-between; gap:10px; margin:6px 0; color:var(--muted); font-weight:700}
+    .serverLine b{color:var(--txt)}
+    .small{font-size:12px; color: var(--muted)}
+
+    /* Accordions */
+    details{
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      border-radius:14px;
+      padding:10px 12px;
+      margin:10px 0;
+    }
+    summary{
+      cursor:pointer;
+      font-weight:900;
+      color:var(--txt);
+      list-style:none;
+    }
+    summary::-webkit-details-marker{display:none}
+    .ruleText{color:var(--muted); white-space:pre-wrap; margin:10px 0 0}
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <div>ChicagoCity <span style="color:var(--muted)">WL</span></div>
+          <div class="small">Site officiel • FiveM</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <a class="pill" href="#infos">Infos</a>
+        <a class="pill" href="#reglement">Règlement</a>
+        <a class="pill" href="#staff">Staff</a>
+        <a class="pill" href="#candidature">Candidature</a>
+        <a class="pill" href="#boutique">Boutique</a>
+        <a class="pill" href="#depot">Déposer</a>
+      </nav>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="card">
+        <div class="pad">
+          <h1>Bienvenue sur <span style="color:var(--accent2)">ChicagoCity</span> WL</h1>
+          <p class="sub">
+            Toutes les infos du serveur au même endroit : règlement HRP / illégal, staff, et dépôt d’informations.
+          </p>
+
+          <div class="badges">
+            <span class="badge"><i></i> En ligne : <span id="online">—</span></span>
+            <span class="badge" style="background:rgba(46,229,157,.10);border-color:rgba(46,229,157,.25)">
+              <i style="background:var(--accent2)"></i> Whitelist : <span id="wl">Activée</span>
+            </span>
+
+            <!-- ✅ Pas d'IP affichée : tu peux la remettre si tu veux -->
+            <span class="badge" style="background:rgba(255,255,255,.04);border-color:var(--border)">
+              IP : <span id="ip">Non affichée</span>
+            </span>
+          </div>
+
+          <div class="ctaRow">
+            <a class="btn primary" href="#depot">📩 Déposer une info</a>
+            <a class="btn" href="#reglement">📜 Lire le règlement</a>
+            <a class="btn" href="#infos">💬 Discord</a>
+          </div>
+
+          <p class="small" style="margin-top:12px">
+            📌 Pour modifier l’IP plus tard : va dans le script en bas du fichier, section
+            <b>CONFIG</b> → <b>showIp</b> et <b>ip</b>.
+          </p>
+        </div>
+      </div>
+
+      <div class="card rightCard">
+        <div class="pad">
+          <h2>Statut serveur</h2>
+          <div class="serverBox">
+            <div class="serverLine"><span>Mode</span><b>Whitelist RP</b></div>
+            <div class="serverLine"><span>Framework</span><b>ESX / QBCore</b></div>
+            <div class="serverLine"><span>Slots</span><b><span id="slots">128</span></b></div>
+            <div class="serverLine"><span>Info</span><b>Tout sur Discord</b></div>
+          </div>
+        </div>
+
+        <div class="pad">
+          <div class="notice">
+            🔔 Annonce : <span id="announceText">Infos / boutique / candidatures : Discord.</span>
+          </div>
+          <div class="small" style="margin-top:8px">Tu peux changer l’annonce dans CONFIG.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="infos" class="grid">
+      <div class="card col-8">
+        <div class="pad">
+          <h2>Infos importantes</h2>
+          <p class="muted">Les infos “officielles” (boutique, candidatures, illégal) sont centralisées sur Discord.</p>
+          <div class="kv">
+            <div class="k"><b>Discord</b><span class="muted">https://discord.gg/mkdaNcfN </span></div>
+            <div class="k"><b>Tickets</b><span class="muted">Support via Discord • réponse selon disponibilité.</span></div>
+            <div class="k"><b>Whitelist</b><span class="muted">Accès WL • instructions sur Discord.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card col-4">
+        <div class="pad">
+          <h2>Accès rapide</h2>
+          <ul class="list">
+            <li><a href="#reglement">Règlement complet</a></li>
+            <li><a href="#depot">Déposer une info</a></li>
+            <li><a href="#candidature">Candidature staff</a></li>
+            <li><a href="#boutique">Boutique</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="reglement" class="grid">
+      <div class="card col-12">
+        <div class="pad">
+          <h2>Règlement</h2>
+          <p class="muted">Lis bien avant de jouer. (Présentation “carrée” en sections.)</p>
+
+          <details open>
+            <summary>📌 HRP : Langage inadapté</summary>
+            <div class="ruleText">L’usage de propos inappropriés ou susceptibles de nuire à la cohérence et à l’immersion des autres joueurs est strictement interdit. Tout manquement à cette règle pourra faire l’objet de sanctions, pouvant aller jusqu’au bannissement.
+Exemple : utiliser des insultes HRP en pleine scène RP.
+Nous mettons un point d'honneur sur la cohérence RP, votre façon de parler est tout autant important que vos actes. Soyez éloquent et utilisez un lexique adapté !</div>
+          </details>
+
+          <details>
+            <summary>🎭 Masques</summary>
+            <div class="ruleText">Si vous portez un masque, il ne sera pas possible de vous reconnaitre, ni vous, ni votre voix. Cependant tout les détails perceptibles sont à prendre en compte (tenues, style de véhicules*, accent etc...).
+Un véhicule ne peut être identifiable à 100% seulement si vous avez la plaque. Pas de raccourci !</div>
+          </details>
+
+          <details>
+            <summary>⚰️ Mort RP</summary>
+            <div class="ruleText">Chaque joueur est soumis à une potentielle mort RP lors des actions suivantes :
+- Opération par un médecin (selon la gravité des blessures)
+- Blessures par balle répétitives
+- Non-respect d’une blessure (No pain)
+- No-fear (Vous avez le droit, mais à chaque acte sa conséquence)
+- Action à risque (shooting, prise-d'otage, braquage etc.)
+
+Pour les morts RP volontaires ou les wipes, un dossier doit être soumis via ticket afin que l’équipe s’assure que votre mort RP soit justifier.
+Il est autorisé après un wipe/mort RP de rejoindre la même faction mais avec période de transition.
+Exemple Sets : Tu ne pourras pas bang directement
+Il est interdit de vider son inventaire et de donner ses biens avant de wipe.</div>
+          </details>
+
+          <details>
+            <summary>🚓 Rôle de la SAPD / Police</summary>
+            <div class="ruleText">La police est une faction surpuissante et vous vous devez de respecter la règle du Fear RP. Aucune action envers la SAPD n'est interdite mais respectez le Fear, un conflit avec la SAPD amènera à des morts RP, voir à des fins de projet.
+La police a pour objectif de favoriser des interactions de jeu agréables et respectueuses. Il est donc essentiel d’adopter un comportement fairplay afin d’éviter toute conséquence négative. Les agents sont tenus de faire preuve de discernement dans leurs actions et de ne pas abuser de leur autorité.
+Bien qu’ils occupent une position de pouvoir, ils ne doivent en aucun cas se croire au-dessus des règles.</div>
+          </details>
+
+          <details>
+            <summary>🚑 Rôle de la SAMC / Médecins</summary>
+            <div class="ruleText">Tout joueur blessé qui ne respecte pas le passage par l’hôpital pour jouer la scène médicale s’expose à une mort RP, ainsi qu’à des sanctions HRP. Il est essentiel de préserver l’immersion et de rester cohérent avec l’engagement de votre personnage.
+En tant que médecin, vous êtes tenu par le serment d’Hippocrate, ce qui implique l’obligation de soigner toute personne sans distinction d’identité, de profession ou d’affiliation à un groupe.</div>
+          </details>
+
+          <details>
+            <summary>💵 Somme d'argent</summary>
+            <div class="ruleText">Posséder de trop grosses sommes d'argent en liquide sur soit n'est pas quelque chose de normal. La loi du comté interdit plus de 10 000$, toute somme au delà vous sera confisquée en cas de contrôle. Sous les 10 000$, la SAPD se laisse le droit de vous contrôler davantage, allant jusqu'au contrôle fiscal, si vous ne pouvez pas justifier son existence, la somme vous sera confisqué.</div>
+          </details>
+
+          <details>
+            <summary>🧍‍♂️ Les prises d'otages</summary>
+            <div class="ruleText">S'engager dans une prise d'otage (PO) impliquant un agent du SAPD ou un membre du gouvernement limitera vos chances de survie (ils feront tout pour vous avoir). Une PO sur un citoyen américain peut entraîner une mort RP pour les auteurs de l'action (3 000$ par otage).</div>
+          </details>
+
+          <details>
+            <summary>🪦 Jouer les scènes post-mort</summary>
+            <div class="ruleText">Funérailles obligatoires pour une mort RP si le corps parvient jusqu'à l'hôpital par n'importe quel moyen.</div>
+          </details>
+
+          <details>
+            <summary>📝 Abus des /me</summary>
+            <div class="ruleText">Le /me permet de décrire une action de votre part perceptible par autrui.
+Exemple : 'Pense que la personne ment'. Cela n'est pas perceptible de l'extérieur et est donc prohibé sur le serveur.</div>
+          </details>
+
+          <details>
+            <summary>🎥 Enregistrement Audio & Vidéo</summary>
+            <div class="ruleText">Les enregistrements audio et vidéo externes au serveur sont considérés comme du METAGAMING.</div>
+          </details>
+
+          <details>
+            <summary>📚 Règles de base</summary>
+            <div class="ruleText">Fear RP
+Le Fear RP est tout simplement le fait de jouer la peur.
+Particularité du serveur : le Fear n'est pas obligatoire mais vous expose à des conséquences radicales !
+
+Win RP/Lose RP
+Le Win RP consiste à chercher à gagner par des moyens interdits.
+Le Lose RP implique d’accepter sa défaite et de se rendre honnêtement.
+
+Force RP
+Le Force RP consiste à contraindre un ou plusieurs joueurs à suivre votre direction sans alternative, ce qui entraîne des sanctions.
+
+Metagaming
+Le Metagaming consiste à utiliser des informations obtenues HRP dans un contexte de RP. Cela est formellement interdit.
+
+Mass RP
+Le Mass RP consiste à considérer l'environnement comme peuplé, même en apparence seul.
+
+Pain RP
+Le Pain RP désigne la simulation de la douleur. Un manquement peut entraîner une mort RP.
+
+Bunny Hop
+Strictement interdit.
+
+Cheat & Usebug
+Strictement interdit et sanctionné.
+
+FairPlay
+Essentiel : respect de l’expérience des autres.
+
+FreeKill
+Tuer sans justification RP et/ou avertissements nécessaires : sanction.
+
+Powergaming
+Actions irréalistes/impossibles (ex: “super-héros”).</div>
+          </details>
+
+          <details>
+            <summary>🌑 Règlement illégal</summary>
+            <div class="ruleText">Règles générales illégales
+- Chaque acte illégal doit être revendiqué, interdiction de faire un faux claim.
+- Pot commun interdit : l'argent est personnel. (Les cotisations pour les MCs ne sont pas concernées)
+- Pas de talkie-walkie, que des téléphones.
+- Escalade RP obligatoire : insulte → menace → bagarre → drive-by → gunfight.
+- Funérailles obligatoires pour une mort RP.
+- 1 véhicule max par clique.
+- Horaires illégaux : 21h - 4h du matin. Toute action illégale avant ou après sera sanctionnée (SAUF squabble / brawl).
+
+Fear RP
+- Le Fear RP n'est pas obligatoire par contre chaque acte de 'super héro' a ses conséquences.
+- En cas de No Fear le joueur s'expose a une mort RP.
+- En cas de mort RP le nombre de slots du groupe sera diminué pendant une période décidée par le Staff.
+
+Mass RP
+- Le Mass RP est à prendre en compte impérativement ! Sur le serveur il n’y pas de safe zone.
+- Ne négligez pas l’environnement, le Mass RP et le Fear RP (à vos risques et périls mais gare aux conséquences).
+
+Revenge RP
+- Minimum 24h d'attente entre chaque action.
+- Interdiction de provoquer pendant la période où il est impossible de getback.
+- Rester cohérent avec le Pain RP si vous êtes out 24-48h (ou plus).
+- Favorisez les vengeances créatives et immersives.
+- Tout abus entraînera une mort RP immédiate.
+
+Arnaques/Scam
+- Obligatoirement dans une scène RP pour la victime.
+- Un vol est autorisé, mais vous ne pouvez pas prendre l'intégralité de l'argent.
+- En cas d’abus signalés : sanctions.
+
+RP Balance
+- En cas de découverte d'une snitch 🐀, le leader peut imposer des morts RP.
+- Balancer incohérent au SAPD : peut entraîner un bannissement illégal.
+- Toute forme de RP balance se fait uniquement sous dossier.
+
+Armes Lourdes
+- Aucune limite.
+- Chaque action a ses conséquences RP.
+
+Drive-By/Walk-By
+- Les drive-by (tirer depuis un véhicule) sont interdits.
+- Conditions : descendre, tirer puis remonter, sans tuer le groupe adverse, + revendication obligatoire.
+- Le groupe cible ne riposte pas avant d’avoir fui (Fear → fuite d’abord).
+- Fusillades permises uniquement avec revendication.
+- Tir non revendiqué : peut entraîner une mort RP si retrouvé + sanction HRP.
+
+Save d'arme/Save allié
+- Interdit.
+
+Vente de drogue en véhicule
+- Interdit.
+
+Raser les murs
+- Interdit de rechercher zones de farm/labos/lieux illégaux.
+- Respect Mass RP : lieux “propriété” d’autres joueurs, PNJ ne vous connaissent pas.
+
+Gestion des Conflits & Guerre RP
+- Si votre groupe ne veut pas la guerre, privilégiez des alternatives RP.
+- Pas de camping quartier/QG : soyez créatifs.
+- Une guerre = affrontement économique. Ne lancez pas si manque de moyens.
+- Guerre ouverte → morts RP accélérées + pertes d’armes.
+
+META/Mentalité de l'illégal
+- Lire et connaitre la mentalité du serveur (voir Discord illégal).
+
+Transactions
+- Ventes d'armes/pochons obligatoirement avec véhicules appropriés.
+- Scènes illogiques constatées : sanctions de groupe immédiates.
+
+Fusillade contre la police
+- Déclencher une fusillade contre la police → risque de mort RP si coma.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="staff" class="grid">
+      <div class="card col-12">
+        <div class="pad">
+          <h2>Staff</h2>
+          <table class="table" aria-label="Liste staff">
+            <thead><tr><th>Rôle</th><th>Pseudo</th><th>Contact</th></tr></thead>
+            <tbody>
+              <tr><td>Fondateur</td><td>TonPseudo</td><td><span class="chip"><span class="dot"></span> Discord</span></td></tr>
+              <tr><td>Admin</td><td>Admin1</td><td><span class="chip"><span class="dot"></span> Ticket</span></td></tr>
+              <tr><td>Modérateur</td><td>Modo1</td><td><span class="chip"><span class="dot"></span> DM</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="candidature" class="grid">
+      <div class="card col-12">
+        <div class="pad">
+          <h2>Candidature staff</h2>
+          <p class="muted">Pas d’actualité : toutes les infos / ouvertures seront annoncées sur le Discord.</p>
+          <div class="ctaRow">
+            <a class="btn primary" href="https://discord.gg/CAce84f2" target="_blank" rel="noreferrer">🔗 Voir sur Discord</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="boutique" class="grid">
+      <div class="card col-12">
+        <div class="pad">
+          <h2>Boutique</h2>
+          <p class="muted">Boutique disponible sur Discord (infos, packs, conditions).</p>
+          <div class="ctaRow">
+            <a class="btn primary" href="https://discord.gg/CAce84f2" target="_blank" rel="noreferrer">🛒 Accéder à la boutique Discord</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="depot" class="grid">
+      <div class="card col-6">
+        <div class="pad">
+          <h2>Déposer une information</h2>
+          <p class="muted">Plainte RP, proposition, signalement, idée, etc.</p>
+
+          <form id="depositForm">
+            <div class="formRow">
+              <div>
+                <label>Pseudo</label>
+                <input required name="pseudo" placeholder="ex: LV2" />
+              </div>
+              <div>
+                <label>Type</label>
+                <select name="type">
+                  <option>Proposition</option>
+                  <option>Plainte RP</option>
+                  <option>Signalement</option>
+                  <option>Autre</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="margin-top:12px">
+              <label>Titre</label>
+              <input required name="title" placeholder="ex: Suggestion pour les events" />
+            </div>
+
+            <div style="margin-top:12px">
+              <label>Détails</label>
+              <textarea required name="details" placeholder="Décris clairement : qui, quoi, quand, preuves si besoin…"></textarea>
+            </div>
+
+            <div class="ctaRow" style="margin-top:12px">
+              <button class="btn primary" type="submit">✅ Envoyer</button>
+              <button class="btn danger" type="button" id="clearAll">🗑️ Tout effacer</button>
+            </div>
+            <p class="small">⚠️ Démo : stocké sur cet appareil uniquement (localStorage).</p>
+          </form>
+        </div>
+      </div>
+
+      <div class="card col-6">
+        <div class="pad">
+          <h2>Boîte de réception (démo)</h2>
+          <p class="muted">Filtre par type + recherche mot-clé.</p>
+
+          <div class="formRow">
+            <div>
+              <label>Filtre</label>
+              <select id="filterType">
+                <option value="ALL">Tous</option>
+                <option>Proposition</option>
+                <option>Plainte RP</option>
+                <option>Signalement</option>
+                <option>Autre</option>
+              </select>
+            </div>
+            <div>
+              <label>Recherche</label>
+              <input id="searchBox" placeholder="ex: sapd, mass rp, scam..." />
+            </div>
+          </div>
+
+          <div style="margin-top:12px; overflow:auto">
+            <table class="table" id="inboxTable" aria-label="Dépôts">
+              <thead>
+                <tr><th>Date</th><th>Type</th><th>Titre</th><th>Pseudo</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <div class="small" style="margin-top:10px" id="inboxCount">0 dépôt</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> ChicagoCity WL • Template HTML/CSS/JS
+    </footer>
+  </main>
+
+  <script>
+    // ---- CONFIG RAPIDE ----
+    const CONFIG = {
+  serverName: "ChicagoCity WL",
+  showIp: false,
+  ip: "play.chicagocitywl.fr",
+
+  slots: 128,
+  whitelist: "Activée",
+  discordUrl: "https://discord.gg/mkdaNcfN ",
+  annonce: "Infos / boutique / candidatures : Discord.",
+  onlineBase: 62,
+
+  // 🔔 DISCORD WEBHOOK
+  sendDepositsToDiscord: true,
+  discordWebhook: "https://discord.com/api/webhooks/1454984099432370239/FU74EZlaGRThXZMxIK5teUDAjSePUsVLwzTZ4LW7k5_IIacQRDTKTLqLHNImytUUSG9N"
+    };
+
+    // ---- Init UI ----
+    document.getElementById("slots").textContent = String(CONFIG.slots);
+    document.getElementById("wl").textContent = CONFIG.whitelist;
+    document.getElementById("announceText").textContent = CONFIG.annonce;
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // IP (masquée par défaut)
+    const ipEl = document.getElementById("ip");
+    if (CONFIG.showIp) ipEl.textContent = CONFIG.ip;
+    else ipEl.textContent = "Non affichée (modifiable dans CONFIG)";
+
+    // Online fake
+    const onlineEl = document.getElementById("online");
+    function tickOnline(){
+      const wobble = Math.floor(Math.random()*10) - 4;
+      onlineEl.textContent = `${CONFIG.onlineBase + wobble}/${CONFIG.slots}`;
+    }
+    tickOnline(); setInterval(tickOnline, 4500);
+
+    // Rend les liens Discord cliquables là où c’est pertinent
+    // (ici on laisse aussi le texte dans la section Infos, mais tu peux remplacer par des <a>)
+    // Exemple rapide si tu veux : document.querySelectorAll("[data-discord]").forEach(a=>a.href=CONFIG.discordUrl);
+
+    // ---- Dépôt / Inbox (localStorage) ----
+    const KEY = "chicagocity_depots_v1";
+    const form = document.getElementById("depositForm");
+    const tbody = document.querySelector("#inboxTable tbody");
+    const filterType = document.getElementById("filterType");
+    const searchBox = document.getElementById("searchBox");
+    const inboxCount = document.getElementById("inboxCount");
+
+    function load(){
+      try{ return JSON.parse(localStorage.getItem(KEY) || "[]"); }
+      catch{ return []; }
+    }
+    function save(items){
+      localStorage.setItem(KEY, JSON.stringify(items));
+    }
+    function fmtDate(ts){
+      const d = new Date(ts);
+      return d.toLocaleString("fr-FR", { day:"2-digit", month:"2-digit", year:"2-digit", hour:"2-digit", minute:"2-digit" });
+    }
+    function escapeHtml(str){
+  return String(str)
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;")
+    .replaceAll("'","&#039;");
+}
+
+async function sendToDiscord(item){
+  if(!CONFIG.sendDepositsToDiscord || !CONFIG.discordWebhook) return;
+
+  const payload = {
+    embeds: [{
+      title: "📩 Nouveau dépôt — ChicagoCity WL",
+      fields: [
+        { name: "👤 Pseudo", value: String(item.pseudo || "—"), inline: true },
+        { name: "📂 Type", value: String(item.type || "—"), inline: true },
+        { name: "🕒 Date", value: fmtDate(item.ts), inline: false },
+        { name: "📝 Titre", value: String(item.title || "—").slice(0, 256), inline: false },
+        { name: "📄 Détails", value: String(item.details || "—").slice(0, 1000), inline: false }
+      ]
+    }]
+  };
+
+  return fetch(CONFIG.discordWebhook, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  });
+}
+
+function render(){
+  const items = load().sort((a,b)=>b.ts-a.ts);
+  const f = filterType.value;
+  const q = (searchBox.value || "").trim().toLowerCase();
+
+  const shown = items.filter(it => {
+    const okType = (f === "ALL") ? true : it.type === f;
+    const blob = (it.title + " " + it.details + " " + it.pseudo).toLowerCase();
+    const okQ = q ? blob.includes(q) : true;
+    return okType && okQ;
+  });
+
+  tbody.innerHTML = "";
+  for(const it of shown){
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${fmtDate(it.ts)}</td>
+      <td>${escapeHtml(it.type)}</td>
+      <td title="${escapeHtml(it.details)}">${escapeHtml(it.title)}</td>
+      <td>${escapeHtml(it.pseudo)}</td>
+    `;
+    tr.style.cursor = "pointer";
+    tr.addEventListener("click", () => {
+      alert(
+        `Type: ${it.type}\nTitre: ${it.title}\nPseudo: ${it.pseudo}\nDate: ${fmtDate(it.ts)}\n\nDétails:\n${it.details}`
+      );
+    });
+    tbody.appendChild(tr);
+  }
+
+  inboxCount.textContent = `${shown.length} dépôt(s) affiché(s) • ${items.length} total`;
+}
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const fd = new FormData(form);
+
+  const item = {
+    ts: Date.now(),
+    pseudo: fd.get("pseudo"),
+    type: fd.get("type"),
+    title: fd.get("title"),
+    details: fd.get("details")
+  };
+
+  const items = load();
+  items.push(item);
+  save(items);
+  render();
+
+  try{
+    await sendToDiscord(item);
+    alert("✅ Dépôt envoyé sur Discord + sauvegardé !");
+    form.reset();
+  }catch(err){
+    console.error(err);
+    alert("⚠️ Sauvegardé, mais envoi Discord échoué (voir Console).");
+  }
+});
+
+filterType.addEventListener("change", render);
+searchBox.addEventListener("input", render);
+
+render();
+  </script>
+</body>
+</html>
